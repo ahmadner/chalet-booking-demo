@@ -1,0 +1,5 @@
+*.sqlite
+*.sqlite-*
+*.stamp
+demo-data/
+.env
