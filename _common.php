@@ -162,15 +162,26 @@ function demo_banner(string $db, string $stack): void
 HTML;
 }
 
+function demo_repo(): string
+{
+    $map = [
+        'academy' => 'ustudy-academy-demo', 'chalet' => 'chalet-booking-demo', 'skinapi' => 'skin-analysis-api-demo',
+        'chatbot' => 'telegram-bot-demo', 'library' => 'ufq-library-demo',
+    ];
+    $dir = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? ''));
+    return isset($map[$dir]) ? 'https://github.com/ahmadner/' . $map[$dir] : 'https://github.com/ahmadner';
+}
+
 function demo_foot(): void
 {
     $y = date('Y');
     $svc = DEMO_SERVICES;
     $pf  = DEMO_PORTFOLIO;
+    $gh  = demo_repo();
     echo <<<HTML
 <footer class="demo-foot">
   <p>Built by <a href="{$pf}" target="_blank" rel="noopener">Ahmad Nueirat</a>, Full Stack Developer &amp; DevOps Engineer. All names, people and numbers here are fictional.</p>
-  <p><a href="{$svc}">Services &amp; pricing</a> &middot; <a href="{$svc}#demos">More demos</a> &middot; &copy; {$y}</p>
+  <p><a href="{$gh}" target="_blank" rel="noopener">Source code on GitHub</a> &middot; <a href="{$svc}">Services &amp; pricing</a> &middot; <a href="{$svc}#demos">More demos</a> &middot; &copy; {$y}</p>
 </footer>
 </body>
 </html>
